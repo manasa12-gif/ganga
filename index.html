@@ -1,0 +1,382 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evento | Event Destination</title>
+<link href="https://fonts.googleapis.com/css?family=Montserrat:600,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Montserrat',sans-serif;background:#1c1c1c;color:#fff;scroll-behavior:smooth;}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:#262626;position:fixed;width:100%;top:0;z-index:10;}
+.logo{font-size:1.8em;font-weight:700;color:#6A79FE;}
+nav a{color:#fff;text-decoration:none;margin:0 15px;font-weight:500;cursor:pointer;}
+nav a:hover{color:#6A79FE;}
+.hero{height:100vh;background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80')center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+.hero h1{font-size:3em;text-shadow:0 0 10px rgba(0,0,0,0.6);}
+.hero p{font-size:1.2em;}
+.hero button{margin-top:20px;background:#6A79FE;border:none;color:#fff;padding:12px 28px;border-radius:6px;font-size:1em;cursor:pointer;}
+.hero button:hover{background:#5567ff;}
+.services{margin:80px auto;padding:20px;max-width:1100px;text-align:center;}
+.services h2{color:#6A79FE;margin-bottom:20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.card{background:#2b2b2b;padding:25px;border-radius:10px;box-shadow:0 0 10px rgba(106,121,254,0.2);}
+.card h3{margin:10px 0;}
+.card p{color:#ccc;}
+.card button{margin-top:15px;background:#6A79FE;color:white;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;}
+.card button:hover{background:#5567ff;}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;}
+.modal-content{background:#2f2f35;padding:30px;border-radius:10px;max-width:500px;width:90%;position:relative;}
+.close{position:absolute;right:15px;top:10px;font-size:1.3em;cursor:pointer;color:#999;}
+input,select,textarea{width:100%;padding:10px;margin-top:10px;border:none;border-radius:6px;background:#1e1e22;color:#fff;}
+button.submit{margin-top:15px;background:#6A79FE;border:none;color:white;padding:12px;border-radius:6px;width:100%;font-weight:600;}
+.price-box{background:#1e1e22;padding:10px;margin-top:10px;border-radius:6px;}
+.price-label{color:#6A79FE;font-weight:600;}
+.about{max-width:900px;margin:100px auto;background:#292929;padding:40px;border-radius:12px;text-align:center;box-shadow:0 0 15px rgba(106,121,254,0.2);}
+.about h2{color:#6A79FE;margin-bottom:15px;}
+.about p{line-height:1.8em;color:#ccc;font-size:1.05em;}
+.contact{background:#222;padding:60px 20px;margin-top:80px;text-align:center;}
+.contact h2{color:#6A79FE;margin-bottom:15px;}
+.contact p{color:#ccc;margin-bottom:25px;}
+.contact-info{margin-top:20px;color:#ccc;line-height:1.8em;}
+footer{background:#111;text-align:center;padding:15px;color:#aaa;font-size:0.9em;}
+#adminLoginModal, #adminPanel {display:none;}
+#adminLoginModal{display:none;justify-content:center;align-items:center;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);}
+#adminLoginModal .modal-content, #adminPanel{background:#2f2f35;padding:20px;border-radius:10px;max-width:90%;width:90%;position:relative;color:#fff;}
+#adminPanel{margin:100px auto;overflow:auto;}
+#adminPanel table{width:100%;border-collapse:collapse;margin-top:20px;}
+#adminPanel th, #adminPanel td{border:1px solid #3a3a3a;padding:10px;text-align:left;color:#fff;}
+#adminPanel th{background:#1b1b1f;}
+.delete-btn{background:#d9534f;color:#fff;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Evento</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+<a onclick="showAdminLogin()">Admin</a>
+</nav>
+</header>
+
+<section id="home" class="hero">
+<h1>Welcome to Evento</h1>
+<p>Your One-Stop Destination for Perfect Events</p>
+<button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+</section>
+
+<section id="services" class="services">
+<h2>Our Services</h2>
+<div class="grid">
+<div class="card"><h3>Venue Selection</h3><p>Choose Beach, Garden or Luxury House venues.</p><button onclick="openModal('Venue')">Book</button></div>
+<div class="card"><h3>Invitation Cards</h3><p>Classic, Premium, and Digital designs.</p><button onclick="openModal('Invitations')">Book</button></div>
+<div class="card"><h3>Food & Drinks</h3><p>Choose Veg / Non-Veg and customize your menu.</p><button onclick="openModal('Food')">Book</button></div>
+<div class="card"><h3>Custom Foods</h3><p>Add your own dishes and prices easily.</p><button onclick="openModal('CustomFood')">Book</button></div>
+<div class="card"><h3>Entertainment</h3><p>DJ Nights, Dancers and more fun!</p><button onclick="openModal('Entertainment')">Book</button></div>
+<div class="card"><h3>Photos & Videos</h3><p>Capture every moment professionally.</p><button onclick="openModal('Media')">Book</button></div>
+</div>
+</section>
+
+<section id="about" class="about">
+<h2>About Us</h2>
+<p>Evento is your creative partner in designing unforgettable celebrations. From dream weddings to grand corporate events and intimate parties, our passionate team ensures every detail is handled with care. With top-tier venues, customized food & entertainment, and stunning photography, we bring your vision to life with excellence and elegance.</p>
+</section>
+
+<section id="contact" class="contact">
+<h2>Contact Us</h2>
+<p>Have questions or want to plan your event? Reach out to us today!</p>
+<form onsubmit="contactSubmit(event)">
+<input type="text" id="contactName" placeholder="Your Name" required>
+<input type="email" id="contactEmail" placeholder="Your Email" required>
+<textarea id="contactMessage" rows="4" placeholder="Your Message" required></textarea>
+<button class="submit" type="submit">Send Message</button>
+</form>
+<div class="contact-info">
+<h3 style="color:#6A79FE;margin-top:25px;">Our Contact Details</h3>
+<p><strong>Name:</strong> Kella Manasa</p>
+<p><strong>Email:</strong> manasa12@gmail.com</p>
+<p><strong>Phone:</strong> 9848326278</p>
+</div>
+</section>
+
+<footer>© 2025 Evento. All Rights Reserved.</footer>
+
+<!-- BOOKING MODAL -->
+<div id="modal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">✖</span>
+<h3 id="modalTitle">Book Service</h3>
+<form id="form" onsubmit="confirmBooking(event)">
+<!-- Customer Details (only shown for Venue) -->
+<div id="customerDetails">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="email" placeholder="Email" required>
+<input type="date" id="date" required>
+</div>
+
+<!-- VENUE -->
+<div id="venueDiv" style="display:none;">
+<select id="venueOption">
+<option value="">Choose Venue</option>
+<option value="Beach Venue - 50000">Beach Venue - ₹50,000</option>
+<option value="Garden Venue - 65000">Garden Venue - ₹65,000</option>
+<option value="Luxury Venue - 80000">Luxury Venue - ₹80,000</option>
+</select>
+<select id="peopleCount" style="margin-top:10px;">
+<option value="">How Many People Will Attend?</option>
+<option value="0">Less than 50 (No Extra Charge)</option>
+<option value="5000">100 - 200 People (+ ₹5,000)</option>
+<option value="10000">More than 200 People (+ ₹10,000)</option>
+</select>
+<div class="price-box">
+<span class="price-label">People Extra Charge:</span> ₹<span id="peopleExtra">0</span>
+</div>
+</div>
+
+<!-- INVITATIONS -->
+<div id="inviteDiv" style="display:none;">
+<select id="cardType" onchange="updateCards()">
+<option value="">Select Card Type</option>
+<option value="Classic Card - 25">Classic Card - ₹25</option>
+<option value="Premium Gold Card - 40">Premium Gold Card - ₹40</option>
+<option value="Digital E-Card - 15">Digital E-Card - ₹15</option>
+</select>
+<input type="number" id="cardCount" placeholder="Number of Cards" min="1" oninput="updateCards()">
+<div class="price-box"><span class="price-label">Total:</span> ₹<span id="cardTotal">0</span> | Advance (30%): ₹<span id="cardAdvance">0</span></div>
+</div>
+
+<!-- FOOD -->
+<div id="foodDiv" style="display:none;">
+<select id="foodType" onchange="showMenu()">
+<option value="">Select Food Type</option>
+<option value="Veg">Veg</option>
+<option value="Non-Veg">Non-Veg</option>
+</select>
+<div id="menuItems" style="margin-top:10px;"></div>
+<div class="price-box"><span class="price-label">Per Plate Total:</span> ₹<span id="foodTotal">0</span></div>
+</div>
+
+<!-- CUSTOM FOOD -->
+<div id="customDiv" style="display:none;">
+<input type="text" id="dishName" placeholder="Dish Name">
+<input type="number" id="dishPrice" placeholder="Dish Price ₹">
+<button type="button" onclick="addCustomDish()">Add Dish</button>
+<ul id="customList" style="margin-top:10px;list-style:none"></ul>
+<div class="price-box"><span class="price-label">Total Custom Menu:</span> ₹<span id="customTotal">0</span></div>
+</div>
+
+<!-- ENTERTAINMENT -->
+<div id="entertainDiv" style="display:none;">
+<select id="entertainType" onchange="calcEntertainment()">
+<option value="">Choose Option</option>
+<option value="DJ Nights - 15000">DJ Nights - ₹15,000</option>
+<option value="Dancers - 18000">Dancers - ₹18,000</option>
+<option value="Both - 30000">Both (DJ + Dancers) - ₹30,000</option>
+</select>
+<div class="price-box"><span class="price-label">Total:</span> ₹<span id="entertainTotal">0</span></div>
+</div>
+
+<!-- MEDIA -->
+<div id="mediaDiv" style="display:none;">
+<select id="mediaType" onchange="calcMedia()">
+<option value="">Choose Package</option>
+<option value="Photography - 20000">Photography - ₹20,000</option>
+<option value="Videography - 30000">Videography - ₹30,000</option>
+<option value="Photo + Video Combo - 45000">Photo + Video Combo - ₹45,000</option>
+</select>
+<div class="price-box"><span class="price-label">Total:</span> ₹<span id="mediaTotal">0</span></div>
+</div>
+
+<button class="submit" type="submit">Confirm Booking</button>
+</form>
+</div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div id="adminLoginModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeAdminLogin()">✖</span>
+<h3>Admin Login</h3>
+<form onsubmit="adminLogin(event)">
+<input type="email" id="adminEmail" placeholder="Email" required>
+<input type="password" id="adminPass" placeholder="Password" required>
+<button class="submit" type="submit">Login</button>
+</form>
+</div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+<h2>Customer Bookings</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Venue</th>
+<th>Invitation Cards</th>
+<th>Food & Drinks</th>
+<th>Custom Foods</th>
+<th>Entertainment</th>
+<th>Media</th>
+<th>Customer Message</th>
+<th>Total Price (₹)</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="adminBody">
+<tr><td colspan="11" style="text-align:center;color:#ccc;">No bookings found</td></tr>
+</tbody>
+</table>
+</div>
+
+<script>
+let bookings = {}; // keyed by email
+let venueCustomerInfo = null;
+let selectedService = '';
+
+function openModal(service){
+    selectedService = service;
+    document.getElementById('modalTitle').textContent = "Book " + service;
+    document.getElementById('modal').style.display = 'flex';
+    ['venueDiv','inviteDiv','foodDiv','customDiv','entertainDiv','mediaDiv'].forEach(id => document.getElementById(id).style.display='none');
+
+    if(service==='Venue'){
+        document.getElementById('venueDiv').style.display='block';
+        document.getElementById('customerDetails').style.display='block';
+        if(venueCustomerInfo){
+            document.getElementById('name').value = venueCustomerInfo.name;
+            document.getElementById('email').value = venueCustomerInfo.email;
+            document.getElementById('date').value = venueCustomerInfo.date;
+        }
+    } else {
+        document.getElementById('customerDetails').style.display='none';
+        if(venueCustomerInfo){
+            document.getElementById('name').value = venueCustomerInfo.name;
+            document.getElementById('email').value = venueCustomerInfo.email;
+            document.getElementById('date').value = venueCustomerInfo.date;
+        }
+        if(service==='Invitations') document.getElementById('inviteDiv').style.display='block';
+        if(service==='Food') document.getElementById('foodDiv').style.display='block';
+        if(service==='CustomFood') document.getElementById('customDiv').style.display='block';
+        if(service==='Entertainment') document.getElementById('entertainDiv').style.display='block';
+        if(service==='Media') document.getElementById('mediaDiv').style.display='block';
+    }
+}
+
+function closeModal(){document.getElementById('modal').style.display='none';}
+
+function confirmBooking(e){
+    e.preventDefault();
+    if(selectedService==='Venue' && !venueCustomerInfo){
+        venueCustomerInfo={
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            date: document.getElementById('date').value
+        };
+    }
+
+    const emailKey = venueCustomerInfo?.email || document.getElementById('email').value;
+
+    if(!bookings[emailKey]){
+        bookings[emailKey] = {name:venueCustomerInfo.name,email:venueCustomerInfo.email,venue:'',invitation:'',food:'',customFood:'',entertainment:'',media:'',message:'',total:0};
+    }
+
+    let b = bookings[emailKey];
+    let addedTotal = 0;
+
+    if(selectedService==='Venue'){
+        b.venue = document.getElementById('venueOption').selectedOptions[0].text;
+        addedTotal = (document.getElementById('venueOption').value.split('-')[1]?parseInt(document.getElementById('venueOption').value.split('-')[1]):0)+parseInt(document.getElementById('peopleExtra').textContent);
+    }
+    if(selectedService==='Invitations'){
+        b.invitation = document.getElementById('cardType').selectedOptions[0].text+' x '+document.getElementById('cardCount').value;
+        addedTotal = parseInt(document.getElementById('cardTotal').textContent);
+    }
+    if(selectedService==='Food'){
+        b.food = document.getElementById('foodType').value;
+        addedTotal = parseInt(document.getElementById('foodTotal').textContent);
+    }
+    if(selectedService==='CustomFood'){
+        b.customFood = Array.from(document.getElementById('customList').children).map(li=>li.textContent).join(", ");
+        addedTotal = parseInt(document.getElementById('customTotal').textContent);
+    }
+    if(selectedService==='Entertainment'){
+        b.entertainment = document.getElementById('entertainType').selectedOptions[0].text;
+        addedTotal = parseInt(document.getElementById('entertainTotal').textContent);
+    }
+    if(selectedService==='Media'){
+        b.media = document.getElementById('mediaType').selectedOptions[0].text;
+        addedTotal = parseInt(document.getElementById('mediaTotal').textContent);
+    }
+
+    b.total += addedTotal;
+
+    alert("🎉 Booking Confirmed for "+selectedService+"! Total: ₹"+addedTotal);
+    closeModal();
+    document.getElementById('form').reset();
+    updateAdminTable();
+}
+
+function contactSubmit(e){
+    e.preventDefault();
+    const name = document.getElementById('contactName').value;
+    const email = document.getElementById('contactEmail').value;
+    const message = document.getElementById('contactMessage').value;
+
+    if(!bookings[email]){
+        bookings[email] = {name:name,email:email,venue:'',invitation:'',food:'',customFood:'',entertainment:'',media:'',message:message,total:0};
+    } else {
+        bookings[email].message = message; // update message if customer exists
+    }
+
+    alert("Thank you for contacting Evento!");
+    e.target.reset();
+    updateAdminTable();
+}
+
+function updateAdminTable(){
+    const tbody=document.getElementById('adminBody'); tbody.innerHTML='';
+    const keys = Object.keys(bookings);
+    if(keys.length===0){tbody.innerHTML="<tr><td colspan='11' style='text-align:center;color:#ccc;'>No bookings found</td></tr>";return;}
+    keys.forEach((key,i)=>{
+        let b = bookings[key];
+        let tr=document.createElement('tr');
+        tr.innerHTML=`<td>${b.name}</td><td>${b.email}</td><td>${b.venue}</td><td>${b.invitation}</td><td>${b.food}</td><td>${b.customFood}</td><td>${b.entertainment}</td><td>${b.media}</td><td>${b.message}</td><td>${b.total}</td><td><button class="delete-btn" onclick="deleteBooking('${key}')">Delete</button></td>`;
+        tbody.appendChild(tr);
+    });
+}
+
+function deleteBooking(key){if(confirm("Delete this booking?")){delete bookings[key];updateAdminTable();}}
+
+// Admin login functions
+function showAdminLogin(){document.getElementById('adminLoginModal').style.display='flex';}
+function closeAdminLogin(){document.getElementById('adminLoginModal').style.display='none';}
+function adminLogin(e){
+    e.preventDefault();
+    let email=document.getElementById('adminEmail').value;
+    let pass=document.getElementById('adminPass').value;
+    if(email==='admin@evento.com' && pass==='admin123'){
+        alert("Welcome Admin!");closeAdminLogin();
+        document.getElementById('adminPanel').style.display='block';
+        updateAdminTable();
+    }else{alert("Invalid credentials");}
+}
+
+// Pricing helpers
+document.getElementById("peopleCount")?.addEventListener("change", function(){document.getElementById("peopleExtra").textContent=this.value;});
+function updateCards(){const card=document.getElementById('cardType').value;const count=parseInt(document.getElementById('cardCount').value)||0;const price=card.includes('-')?parseInt(card.split('-')[1]):0;const total=price*count;document.getElementById('cardTotal').textContent=total;document.getElementById('cardAdvance').textContent=Math.round(total*0.3);}
+function showMenu(){const type=document.getElementById('foodType').value;const div=document.getElementById('menuItems');div.innerHTML="";let items=[];if(type==='Veg') items=[{n:'Paneer Butter Masala',p:180},{n:'Veg Biryani',p:150},{n:'Dal Tadka',p:120}];if(type==='Non-Veg') items=[{n:'Chicken Biryani',p:220},{n:'Mutton Curry',p:250},{n:'Fish Fry',p:200}];items.forEach(i=>{const d=document.createElement('div');d.innerHTML=`<label><input type='checkbox' value='${i.p}' onchange='calcFood()'> ${i.n} - ₹${i.p}</label>`;div.appendChild(d);});}
+function calcFood(){let total=0;document.querySelectorAll('#menuItems input:checked').forEach(c=>total+=parseInt(c.value));document.getElementById('foodTotal').textContent=total;}
+let customTotal=0;
+function addCustomDish(){const n=document.getElementById('dishName').value;const p=parseInt(document.getElementById('dishPrice').value);if(!n||!p)return alert('Enter both name and price');const li=document.createElement('li');li.textContent=`${n} - ₹${p}`;document.getElementById('customList').appendChild(li);customTotal+=p;document.getElementById('customTotal').textContent=customTotal;document.getElementById('dishName').value='';document.getElementById('dishPrice').value='';}
+function calcEntertainment(){const val=document.getElementById('entertainType').value;let price=0;if(val.includes("DJ Nights")) price=15000;if(val.includes("Dancers")) price=18000;if(val.includes("Both")) price=30000;document.getElementById('entertainTotal').textContent=price;}
+function calcMedia(){const val=document.getElementById('mediaType').value;const price=val.includes('-')?parseInt(val.split('-')[1]):0;document.getElementById('mediaTotal').textContent=price;}
+</script>
+
+</body>
+</html>
